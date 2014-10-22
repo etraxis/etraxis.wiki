@@ -75,7 +75,7 @@ If you use Microsoft SQL Server as a database server, you also have to install t
 
 ## Step 4. Configure eTraxis
 
-Before start to use eTraxis you have to configure it via "/src/config.php" configuration file. Below is description of its mandatory options. The rest of eTraxis configuration options are described in "[Configuration](Configuration)" section.
+Before start to use eTraxis you have to configure it via "/src/config.php" configuration file. Below is description of its mandatory options. The rest of eTraxis configuration options are described in "Configuration" section.
 
 #### WEBROOT
 
