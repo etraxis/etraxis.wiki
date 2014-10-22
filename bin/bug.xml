@@ -1,0 +1,198 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project name="Demo" description="">
+  <group name="Developers" type="local" description="Development Team">
+    <account type="local">root</account>
+  </group>
+  <group name="PM" type="local" description="Project Management Team">
+    <account type="local">root</account>
+  </group>
+  <template name="Bug report" prefix="bug" description="" critical_age="7" frozen_time="" guest_access="no">
+    <permissions>
+      <author>
+        <permit>modify</permit>
+        <permit>comment</permit>
+        <permit>attach</permit>
+      </author>
+      <responsible>
+        <permit>modify</permit>
+        <permit>comment</permit>
+        <permit>attach</permit>
+      </responsible>
+      <group name="PM" type="local">
+        <permit>create</permit>
+        <permit>modify</permit>
+        <permit>postpone</permit>
+        <permit>resume</permit>
+        <permit>reassign</permit>
+        <permit>comment</permit>
+        <permit>attach</permit>
+        <permit>remove</permit>
+        <permit>secret</permit>
+        <permit>remind</permit>
+        <permit>delete</permit>
+        <permit>addsubrec</permit>
+        <permit>remsubrec</permit>
+        <permit>view</permit>
+      </group>
+      <group name="Developers" type="local">
+        <permit>create</permit>
+        <permit>modify</permit>
+        <permit>comment</permit>
+        <permit>attach</permit>
+        <permit>view</permit>
+      </group>
+    </permissions>
+    <states>
+      <state name="New" abbr="N" type="initial" responsible="remove" next="Assigned">
+        <transitions>
+          <group name="PM" type="local">
+            <state>Assigned</state>
+            <state>Duplicated</state>
+            <state>Terminated</state>
+          </group>
+        </transitions>
+        <fields>
+          <field name="Severity" type="list" required="yes" guest_access="no" separator="no" show_in_emails="yes" default="3">
+            <description>
+Please specify the severity of this issue.
+            </description>
+            <list>
+              <item value="1">critical</item>
+              <item value="2">major</item>
+              <item value="3">moderate</item>
+              <item value="4">minor</item>
+              <item value="5">other</item>
+            </list>
+            <permissions>
+              <group name="Developers" type="local">write</group>
+              <group name="PM" type="local">write</group>
+            </permissions>
+          </field>
+          <field name="Found in version" type="string" required="yes" guest_access="no" separator="no" show_in_emails="yes" length="100">
+            <description>
+Please specify the version of the product, where this issue was found.
+            </description>
+            <permissions>
+              <group name="Developers" type="local">write</group>
+              <group name="PM" type="local">write</group>
+            </permissions>
+          </field>
+          <field name="Detailed description" type="multi" required="no" guest_access="no" separator="no" show_in_emails="yes" length="4000">
+            <default>
+[b]What steps will reproduce the problem?[/b]
+1. 
+2. 
+3. 
+...
+            </default>
+            <description>
+Please describe the issue in details.
+            </description>
+            <permissions>
+              <group name="Developers" type="local">write</group>
+              <group name="PM" type="local">write</group>
+            </permissions>
+          </field>
+        </fields>
+      </state>
+      <state name="Assigned" abbr="A" type="intermed" responsible="assign" next="Resolved">
+        <responsibles>
+          <group type="local">Developers</group>
+        </responsibles>
+        <transitions>
+          <group name="Developers" type="local">
+            <state>Resolved</state>
+          </group>
+          <group name="PM" type="local">
+            <state>New</state>
+            <state>Resolved</state>
+            <state>Duplicated</state>
+            <state>Terminated</state>
+          </group>
+        </transitions>
+        <fields>
+          <field name="Deadline" type="date" required="yes" guest_access="no" separator="no" show_in_emails="yes" minimum="1" maximum="30" default="7">
+            <description>
+Please specify what date this issue should be fixed by.
+            </description>
+            <permissions>
+              <group name="Developers" type="local">read</group>
+              <group name="PM" type="local">write</group>
+            </permissions>
+          </field>
+        </fields>
+      </state>
+      <state name="Resolved" abbr="R" type="intermed" responsible="remove" next="Closed">
+        <transitions>
+          <author>
+            <state>Closed</state>
+          </author>
+          <group name="PM" type="local">
+            <state>Closed</state>
+            <state>Duplicated</state>
+            <state>Terminated</state>
+          </group>
+        </transitions>
+        <fields>
+          <field name="Delta (NCLOC)" type="number" required="yes" guest_access="no" separator="no" show_in_emails="yes" minimum="0" maximum="1000000000">
+            <description>
+Please specify summary of added, deleted, and modified non-comment lines of code.
+            </description>
+            <permissions>
+              <group name="Developers" type="local">write</group>
+              <group name="PM" type="local">write</group>
+            </permissions>
+          </field>
+          <field name="Fixed in (SVN revision)" type="string" required="no" guest_access="no" separator="no" show_in_emails="yes" length="5" regex_check="(\d{1,5})" regex_search="(\d{1,5})" regex_replace="[url=http://svn.example.com/changesets/$1]r$1[/url]">
+            <description>
+Please specify revision number in Subversion repository, which can be used to see the changes.
+            </description>
+            <permissions>
+              <group name="Developers" type="local">write</group>
+              <group name="PM" type="local">write</group>
+            </permissions>
+          </field>
+        </fields>
+      </state>
+      <state name="Closed" abbr="C" type="final" responsible="remove">
+        <fields>
+          <field name="Verified in version" type="string" required="yes" guest_access="no" separator="no" show_in_emails="yes" length="100">
+            <description>
+Please specify a version of the product, where this fix has been successfully verified.
+            </description>
+            <permissions>
+              <group name="Developers" type="local">write</group>
+              <group name="PM" type="local">write</group>
+            </permissions>
+          </field>
+        </fields>
+      </state>
+      <state name="Duplicated" abbr="D" type="final" responsible="remove">
+        <fields>
+          <field name="Duplicate ID" type="record" required="yes" guest_access="no" separator="no" show_in_emails="yes">
+            <description>
+Please specify ID of the record, which is a duplicate with this one. Only a numeric part is required.
+            </description>
+            <permissions>
+              <group name="Developers" type="local">read</group>
+              <group name="PM" type="local">write</group>
+            </permissions>
+          </field>
+        </fields>
+      </state>
+      <state name="Terminated" abbr="T" type="final" responsible="remove">
+        <fields>
+          <field name="Reason" type="multi" required="yes" guest_access="no" separator="no" show_in_emails="yes" length="4000">
+            <description>
+Please specify a good and detailed explanation, why you are terminating this record.
+            </description>
+            <permissions>
+              <group name="Developers" type="local">read</group>
+              <group name="PM" type="local">write</group>
+            </permissions>
+          </field>
+        </fields>
+      </state>
+    </states>
+  </template>
+</project>
