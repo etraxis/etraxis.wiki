@@ -17,6 +17,12 @@
 * [Maintenance](Maintenance)
 * [Debug logging](Debug-logging)
 
+**User Guide**
+
+* [Getting started](Getting-started)
+* [Using BBCode](Using-BBCode)
+* [LDAP support](LDAP-support)
+
 **Others**
 
 * [F.A.Q.](F.A.Q.)
