@@ -21,6 +21,7 @@
 
 * [Getting started](Getting-started)
 * [Configure a workflow in 10 steps](Configure-a-workflow-in-10-steps)
+* [Custom fields](Custom-fields)
 * [Using BBCode](Using-BBCode)
 * [LDAP support](LDAP-support)
 
