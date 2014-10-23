@@ -77,11 +77,11 @@ If you use Microsoft SQL Server as a database server, you also have to install t
 
 Before start to use eTraxis you have to configure it via "/src/config.php" configuration file. Below is description of its mandatory options. The rest of eTraxis configuration options are described in "Configuration" section.
 
-#### WEBROOT
+##### WEBROOT
 
 Web path where eTraxis is accessible. The path *must* be finished with "/" character. It could be something like "http://www.domain.com/etraxis/".
 
-#### DATABASE_DRIVER
+##### DATABASE_DRIVER
 
 Type of database connection. Possible values are:
 
@@ -92,19 +92,19 @@ Type of database connection. Possible values are:
 4 — PostgreSQL
 ```
 
-#### DATABASE_HOST
+##### DATABASE_HOST
 
 Address of database server. Both IP or DNS-name are fine.
 
-#### DATABASE_DBNAME
+##### DATABASE_DBNAME
 
 Alias of database.
 
-#### DATABASE_USERNAME / DATABASE_PASSWORD
+##### DATABASE_USERNAME / DATABASE_PASSWORD
 
 Name and password of database user, which will be used to work with database. User *must* have rights to execute **SELECT**, **INSERT**, **UPDATE** and **DELETE** SQL-statements.
 
-## Self diagnosis page
+##### Self diagnosis page
 
 When you done with configuration, you can also check it via self diagnosis page — just replace "/records/index.php" in your URL with "/diag/index.php", and fix all displayed failures. The page will check whether you have all required PHP extensions installed and all sensitive options set to valid values.
 
