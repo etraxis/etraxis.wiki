@@ -20,6 +20,7 @@
 **User Guide**
 
 * [Getting started](Getting-started)
+* [Configure a workflow in 10 steps](Configure-a-workflow-in-10-steps)
 * [Using BBCode](Using-BBCode)
 * [LDAP support](LDAP-support)
 
