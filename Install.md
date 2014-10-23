@@ -104,7 +104,7 @@ Alias of database.
 
 Name and password of database user, which will be used to work with database. User *must* have rights to execute **SELECT**, **INSERT**, **UPDATE** and **DELETE** SQL-statements.
 
-##### Self diagnosis page
+## Self diagnosis page
 
 When you done with configuration, you can also check it via self diagnosis page — just replace "/records/index.php" in your URL with "/diag/index.php", and fix all displayed failures. The page will check whether you have all required PHP extensions installed and all sensitive options set to valid values.
 
