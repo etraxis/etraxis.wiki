@@ -30,7 +30,7 @@ You have to configure at least one template. In few words, it consists of few fo
 1. Set transitions between created states.
 1. Create required fields for any of your states.
 
-These steps are also described in details in "Example" chapter.
+These steps are also described in details in "[Configure a workflow in 10 steps](Configure-a-workflow-in-10-steps)" chapter.
 
 ***
 
