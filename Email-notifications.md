@@ -21,7 +21,7 @@ To use preconfigured PHP MTA (recommended if you would like to enable notificati
 * [smtp_port](http://www.php.net/manual/mail.configuration.php#ini.smtp-port) (Windows only)
 * [sendmail_path](http://www.php.net/manual/mail.configuration.php#ini.sendmail-path) (Unix only)
 
-If you don't have ability to configure your PHP server, you can switch to built-in SMTP client, which settings are configured separately and are described in a dedicated "[SMTP Settings](SMTP-Settings)" chapter.
+If you don't have ability to configure your PHP server, you can switch to built-in SMTP client, which settings are configured separately and are described in a dedicated "[SMTP settings](SMTP-settings)" chapter.
 
 ##### EMAIL_ATTACHMENTS_MAXSIZE
 
