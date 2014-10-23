@@ -17,7 +17,7 @@
 * [Maintenance](Maintenance)
 * [Debug logging](Debug-logging)
 
-***
+**Others**
 
-[F.A.Q.](F.A.Q.)
-[Contributors](Contributors)
+* [F.A.Q.](F.A.Q.)
+* [Contributors](Contributors)
