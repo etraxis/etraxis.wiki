@@ -1,4 +1,4 @@
-These settings are to configure built-in SMTP client, and are ignored if the client is not explicitly enabled (see "[Email Notifications](Email-notifications#email_notifications_enabled)").
+These settings are to configure built-in SMTP client, and are ignored if the client is not explicitly enabled (see "[Email notifications](Email-notifications#email_notifications_enabled)").
 
 ##### SMTP_SERVER_NAME
 
