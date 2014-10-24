@@ -1,0 +1,5 @@
+The table contains predefined system variables, which are for internal use only and are never changed by user.
+
+| *Name* | *Type* | *Possible values* | *NULL* | *Description* |
+| var_name | string (ASCII) | up to 32 characters | none | Name of the variable (e.g. "DATABASE_TYPE"). |
+| var_value | string (ASCII) | up to 100 characters | allowed | Value of the variable (e.g. "MySQL 5.0"). |
