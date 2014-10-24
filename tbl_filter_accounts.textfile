@@ -1,0 +1,8 @@
+The table contains additional information about created filters (see *[[tbl_filters]]*). Every account, chosen as creator or responsible of records to be filtered out, is stored in this table.
+
+| *Name* | *Type* | *Possible values* | *NULL* | *Description* |
+| filter_id | integer | foreign key to *[[tbl_filters]]* table | none | ID of filter, which the information is related to. |
+| filter_flag | integer | hexadecimal binary flag | none | One of following filter flags (hexadecimal):
+00 00 00 01 — filter shows only records, created by specified persons (see *[[tbl_filters]]*)
+00 00 00 02 — filter shows only records, assigned on specified persons (see *[[tbl_filters]]*) |
+| account_id | integer | foreign key to *[[tbl_accounts]]* table | none | ID of user, who created a record (*[[filter_flag|tbl_filter_accounts]]* equals to 0x01), or is its current responsible (*[[filter_flag|tbl_filter_accounts]]* equals to 0x02). |

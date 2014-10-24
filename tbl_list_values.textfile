@@ -1,0 +1,6 @@
+The table contains information about possible items of the fields of *list* type (see *[[field_type|tbl_fields]]*).
+
+| *Name* | *Type* | *Possible values* | *NULL* | *Description* |
+| field_id | integer | foreign key to *[[tbl_fields]]* table | none | ID of field. |
+| int_value | integer | from 1 to infinity | none | Integer value of the item. |
+| str_value | string (unicode) | up to 50 characters | none | Text value of the item. |

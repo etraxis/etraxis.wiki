@@ -1,0 +1,11 @@
+The table contains information about subscriptions to notifications.
+
+| *Name* | *Type* | *Possible values* | *NULL* | *Description* |
+| subscribe_id | integer | from 1 to infinity | none | Unique ID (primary key). |
+| account_id | integer | foreign key to *[[tbl_accounts]]* table | none | Owner of subscription. |
+| subscribe_name | string (unicode) | up to 25 characters | none | Name of subscription. |
+| carbon_copy | string (ASCII) | up to 50 characters | allowed | Optional email address, where notifications should be copied. |
+| subscribe_type | integer | 1 — all projects<br>2 — all templates of specified project<br>3 — specified template | none | Type of subscription (subscription scope). |
+| subscribe_flags | integer | set of binary flags | none | Types of events, which this subscription should notify about (hexadecimal):<br>00 00 00 01 — notify when record is created<br>00 00 00 02 — notify when record is assigned<br>00 00 00 04 — notify when record is modified<br>00 00 00 08 — notify when state is changed<br>00 00 00 10 — notify when record is postponed<br>00 00 00 20 — notify when record is resumed<br>00 00 00 40 — notify when comment is added<br>00 00 00 80 — notify when file is attached<br>00 00 01 00 — notify when file is removed<br>00 00 02 00 — notify when record is cloned<br>00 00 04 00 — notify when subrecord is added<br>00 00 08 00 — notify when subrecord is removed<br>00 00 10 00 — notify when record is reopened |
+| subscribe_param | integer | depends on *[[subscribe_type|tbl_subscribes]]* | allowed | Parameter of subscription — depends on subscription type as following:<br>1 — NULL (not used)<br>2 — ID of project<br>3 — ID of template |
+| is_activated | boolean | 0 — FALSE<br>1 — TRUE | none | Whether subscription is enabled or disabled. |

@@ -1,0 +1,5 @@
+The table contains additional information about created filters (see *[[tbl_filters]]*). Every state, chosen in created filter, is stored in this table.
+
+| *Name* | *Type* | *Possible values* | *NULL* | *Description* |
+| filter_id | integer | foreign key to *[[tbl_filters]]* table | none | ID of filter, which the information is related to. |
+| state_id | integer | foreign key to *[[tbl_states]]* table | none | ID of state. |

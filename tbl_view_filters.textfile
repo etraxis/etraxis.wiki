@@ -1,0 +1,5 @@
+The table contains information about set of filters of each view.
+
+| *Name* | *Type* | *Possible values* | *NULL* | *Description* |
+| view_id | integer | foreign key to *[[tbl_views]]* table | none | ID of view. |
+| filter_id | integer | foreign key to *[[tbl_filters]]* table | none | ID of filter, which is included in this view. |

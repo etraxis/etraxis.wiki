@@ -1,0 +1,6 @@
+The table contains information about allowed transitions between states for system roles.
+
+| *Name* | *Type* | *Possible values* | *NULL* | *Description* |
+| state_id_from | integer | foreign key to *[[tbl_states]]* table | none | ID of state, which record can be moved from. |
+| state_id_to | integer | foreign key to *[[tbl_states]]* table | none | ID of state, which record can be moved to. |
+| role | integer | −1 — author of record<br>−2 — current responsible of record | none | System role, which this transition is allowed to. |

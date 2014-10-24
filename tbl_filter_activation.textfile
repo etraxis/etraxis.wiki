@@ -1,0 +1,5 @@
+The table contains information about enabled filters.
+
+| *Name* | *Type* | *Possible values* | *NULL* | *Description* |
+| filter_id | integer | foreign key to *[[tbl_filters]]* table | none | ID of enabled filter. |
+| account_id | integer | foreign key to *[[tbl_accounts]]* table | none | ID of account, which the filter is enabled for. |

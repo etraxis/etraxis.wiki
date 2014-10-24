@@ -1,0 +1,6 @@
+The table contains information about stored custom views.
+
+| *Name* | *Type* | *Possible values* | *NULL* | *Description* |
+| view_id | integer | from 1 to infinity | none | Unique ID (primary key). |
+| account_id | integer | foreign key to *[[tbl_accounts]]* table | none | Owner of the view. |
+| view_name | string (unicode) | up to 50 characters | none | Name of the view. |

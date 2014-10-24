@@ -1,0 +1,69 @@
+The table contains information about fields.
+
+| *Name* | *Type* | *Possible values* | *NULL* | *Description* |
+| field_id | integer | from 1 to infinity | none | Unique ID (primary key). |
+| template_id | integer | foreign key to *[[tbl_templates]]* table | none | ID of template. |
+| state_id | integer | foreign key to *[[tbl_states]]* table | allowed | ID of state. NULL means the field is stateless. |
+| field_name | string (unicode) | up to 50 characters | none | Name of field. |
+| removal_time | integer | Unix Epoch timestamp | none | Timestamp, when the field has been removed from its template (0, while field is present). |
+| field_order | integer | from 1 to amount of fields of the same state | none | Each field must have its own ordinal number. No duplicates of this number among fields of the same state are allowed. |
+| field_type | integer | 1 — number
+2 — string
+3 — multilined text
+4 — checkbox (boolean)
+5 — list
+6 — record ID
+7 — date
+8 — duration
+9 — decimal | none | Type of field. |
+| is_required | boolean | 0 — FALSE
+1 — TRUE | none | Whether the field is required. |
+| guest_access | boolean | 0 — FALSE
+1 — TRUE | none | Whether the field values are accessible for non-authenticated users. |
+| registered_perm | integer | 0 — no access
+1 — read only
+2 — read/write | none | Permissions, which are granted to any authenticated (logged in) user (for this field only). |
+| author_perm | integer | 0 — no access
+1 — read only
+2 — read/write | none | Permissions, which are granted to author of record (for this field only). |
+| responsible_perm | integer | 0 — no access
+1 — read only
+2 — read/write | none | Permissions, which are granted to current responsible of record (for this field only). |
+| add_separator | boolean | 0 — FALSE
+1 — TRUE | none | If TRUE, then eTraxis will add separator (`<hr/>`) after the field, when record is being displayed. |
+| show_in_emails | boolean | 0 — FALSE
+1 — TRUE | none | If TRUE, then eTraxis will add this field values in email notifications. |
+| description | string (unicode) | up to 1000 characters | allowed | Optional field description, which will appear as a tooltip. |
+| regex_check | string (unicode) | up to 500 characters | allowed | Perl-compatible regular expression, which values of the field must conform to. |
+| regex_search | string (unicode) | up to 500 characters | allowed | Perl-compatible regular expression to modify values of the field (search for). |
+| regex_replace | string (unicode) | up to 500 characters | allowed | Perl-compatible regular expression to modify values of the field (replace with). |
+| param1 | integer | depends on *[[field_type|tbl_fields]]* | allowed | First parameter of the field — depends on field type as following:
+1 — minimum of range of allowed values (from −1000000000 till +1000000000)
+2 — maximum allowed length of values (up to 250)
+3 — maximum allowed length of values (up to 4000)
+4 — NULL (not used)
+5 — NULL (not used)
+6 — NULL (not used)
+7 — minimum of range of allowed values (amount of days since current date; negative value shifts to the past)
+8 — minimum of range of allowed values (amount of minutes from 0:00 till 999999:59)
+9 — minimum of range of allowed values (foreign key to *[[tbl_float_values]]* table) |
+| param2 | integer | depends on *[[field_type|tbl_fields]]* | allowed | Second parameter of the field — depends on field type as following:
+1 — maximum of range of allowed values (from −1000000000 till +1000000000)
+2 — NULL (not used)
+3 — NULL (not used)
+4 — NULL (not used)
+5 — NULL (not used)
+6 — NULL (not used)
+7 — maximum of range of allowed values (amount of days since current date; negative value shifts to the past)
+8 — maximum of range of allowed values (amount of minutes from 0:00 till 999999:59)
+9 — maximum of range of allowed values (foreign key to *[[tbl_float_values]]* table) |
+| value_id | integer | depends on *[[field_type|tbl_fields]]* | allowed | Default value of the field — depends on field type as following:
+1 — default integer value (from −1000000000 till +1000000000)
+2 — default string value (foreign key to *[[tbl_string_values]]* table)
+3 — default string value (foreign key to *[[tbl_text_values]]* table)
+4 — default state of checkbox (0 — unchecked, 1 — checked)
+5 — integer value of default list item (see *[[int_value|tbl_list_values]]*)
+6 — NULL (not used)
+7 — default date value (amount of days since current date; negative value shifts to the past)
+8 — default duration value (amount of minutes from 0:00 till 999999:59)
+9 — default decimal value (foreign key to *[[tbl_float_values]]* table) |

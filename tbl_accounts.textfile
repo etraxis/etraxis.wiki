@@ -1,0 +1,51 @@
+The table contains information about user accounts, both internal and LDAP ones. Everytime, some LDAP user is logging in, his data (fullname and email) are updated in this table. When eTraxis needs to get fullname or email of some LDAP user, it takes the data from this table instead of querying LDAP server.
+
+| *Name* | *Type* | *Possible values* | *NULL* | *Description* |
+| account_id | integer | from 1 to infinity | none | Unique ID (primary key). |
+| username | string (ASCII) | up to 112 characters | none | User login. Can contain only latin characters, digits, and underscore. Each internal account is stored with suffix "@eTraxis" to distinguish internal accounts from LDAP ones (see also *is_ldapuser*). |
+| fullname | string (unicode) | up to 100 characters | none | Full user name. |
+| email | string (ASCII) | up to 50 characters | allowed | User email address. |
+| passwd | string (ASCII) | exactly 32 characters | none | Hash of user password. Ignored for LDAP accounts.
+*NOTE.* Up to version 3.6.7 passwords were stored as MD5 hashes which took 32 chars. As of 3.6.8 passwords are stored as base64-encoded SHA1 hashes which take 28 chars. |
+| description | string (unicode) | up to 100 characters | allowed | Optional description of account. |
+| auth_token | string (ASCII) | exactly 32 characters | allowed | Authorization token of last user log on. See also *token_expire*. |
+| token_expire | integer | Unix Epoch timestamp | none | Timestamp, when authorization token will be expired. |
+| passwd_expire | integer | Unix Epoch timestamp | none | Timestamp, when password was changed last time (to determine when it will be expired). |
+| is_admin | boolean | 0 — FALSE
+1 — TRUE | none | Whether account has administration privileges. Ignored for LDAP accounts. |
+| is_disabled | boolean | 0 — FALSE
+1 — TRUE | none | Whether account is disabled by administrator. Ignored for LDAP accounts. |
+| is_ldapuser | boolean | 0 — FALSE
+1 — TRUE | none | Whether account is internal (FALSE), or from LDAP server (TRUE). |
+| locks_count | integer | from 0 to infinity | none | Number of unsuccessful attempts to log on in a row. Cleared after successful log on. |
+| lock_time | integer | Unix Epoch timestamp | none | Timestamp of last unsuccessful attempt to log on. |
+| locale | integer | see [Localization] for the list of allowed values | none | Language of user interface. |
+| timezone | integer | from 1 till 414 | none | ID of timezone (see "engine/timezone.php" for the list of supported timezones). |
+| text_rows | integer | from 2 till 100 | none | Number of rows in text boxes. |
+| page_rows | integer | from 10 till 100 | none | Number of rows per page in the list. |
+| page_bkms | integer | from 10 till 100 | none | Number of bookmarks per page in the list. |
+| auto_refresh | integer | from 0 till 1440 | none | How often eTraxis pages should be auto-reloaded (in minutes). Zero disables auto-refresh. |
+| csv_delim | integer | see *CSV_DELIMITERS* constant | none | ASCII code of character that should be used as CSV delimiter when user exports list of records to CSV file. |
+| csv_encoding | integer | 1 — UTF-8
+2 — UCS-2
+3 — ISO-8859-1
+4 — ISO-8859-2
+5 — ISO-8859-3
+6 — ISO-8859-4
+7 — ISO-8859-5
+8 — ISO-8859-6
+9 — ISO-8859-7
+10 — ISO-8859-8
+11 — ISO-8859-9
+12 — ISO-8859-10
+13 — ISO-8859-13
+14 — ISO-8859-14
+15 — ISO-8859-15
+16 — KOI8-R
+17 — Windows-1251
+18 — Windows-1252 | none | Characters set that should be used when user exports list of records to CSV file. |
+| csv_line_ends | integer | 1 — Windows (0D+0A)
+2 — Unix (0A)
+3 — Mac (0D) | none | Line endings that should be used when user exports list of records to CSV file. |
+| view_id | integer | foreign key to *[[tbl_views]]* table | allowed | Current view. |
+| theme_name | string (ASCII) | up to 50 characters | none | Name of UI theme (e.g. "Emerald"). |

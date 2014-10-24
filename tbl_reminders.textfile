@@ -1,0 +1,10 @@
+The table contains information about email reminders.
+
+| *Name* | *Type* | *Possible values* | *NULL* | *Description* |
+| reminder_id | integer | from 1 to infinity | none | Unique ID (primary key). |
+| account_id | integer | foreign key to *[[tbl_accounts]]* table | none | Owner of reminder. |
+| reminder_name | string (unicode) | up to 25 characters | none | Name of reminder. |
+| subject_text | string (unicode) | up to 100 characters | allowed | Text of email subject. |
+| state_id | integer | foreign key to *[[tbl_states]]* table | none | State of records, which email should remind about. |
+| group_id | integer | foreign key to *[[tbl_groups]]* table | allowed | Group, which should be reminded (NULL, if *group_flag* is negative). |
+| group_flag | integer | 0 — *group_id* contains ID of group<br>−1 — only authors of records<br>−2 — only current responsibles of records | none | Flag of group, which should be reminded. |

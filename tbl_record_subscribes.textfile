@@ -1,0 +1,6 @@
+The table contains information about subscribes to particular records.
+
+| *Name* | *Type* | *Possible values* | *NULL* | *Description* |
+| record_id | integer | foreign key to *[[tbl_records]]* table | none | ID of record, which the account is subscribed to. |
+| account_id | integer | foreign key to *[[tbl_accounts]]* table | none | ID of account, subscribed to the record. |
+| subscribed_by | integer | foreign key to *[[tbl_accounts]]* table | none | Person, who subscribed this account to this record (same ID as *[[account_id|tbl_record_subscribes]]* when person had subscribed himself). |

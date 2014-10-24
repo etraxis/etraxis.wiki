@@ -1,0 +1,9 @@
+The table contains information about created filters.
+
+| *Name* | *Type* | *Possible values* | *NULL* | *Description* |
+| filter_id | integer | from 1 to infinity | none | Unique ID (primary key). |
+| account_id | integer | foreign key to *[[tbl_accounts]]* table | none | Owner of filter. |
+| filter_name | string (unicode) | up to 50 characters | none | Name of filter. |
+| filter_type | integer | 1 — all projects<br>2 — all templates of some project<br>3 — all states of some template<br>4 — selected states of some template | none | Filter scope. |
+| filter_flags | integer | set of binary flags | none | Flags of filter (hexadecimal):<br>00 00 00 01 — filter shows only records, created by specified persons (see *[[tbl_filter_accounts]]*)<br>00 00 00 02 — filter shows only records, assigned on specified persons (see *[[tbl_filter_accounts]]*)<br>00 00 00 04 — filter shows only opened records<br>00 00 00 08 — filter shows only postponed records<br>00 00 01 00 — filter shows only active (not postponed) records |
+| filter_param | integer | filter parameter | allowed | Depends on type of filter (see *[[filter_type|tbl_filters]]*) as following:<br>1 — NULL (not used)<br>2 — ID of project (see *[[project_id|tbl_projects]]*)<br>3 — ID of template (see *[[template_id|tbl_templates]]*)<br>4 — ID of template (see *[[template_id|tbl_templates]]* and *[[tbl_filter_states]]*) |

@@ -1,0 +1,5 @@
+The table contains all decimal values, used in fields of *decimal* type (see *[[field_type|tbl_fields]]*).
+
+| *Name* | *Type* | *Possible values* | *NULL* | *Description* |
+| value_id | integer | from 1 to infinity | none | Unique ID (primary key). |
+| float_value | decimal (20,10) | from −9999999999.9999999999 to +9999999999.9999999999 | none | Decimal value. |

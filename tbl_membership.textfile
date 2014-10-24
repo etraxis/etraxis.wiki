@@ -1,0 +1,5 @@
+The table contains information about members of groups.
+
+| *Name* | *Type* | *Possible values* | *NULL* | *Description* |
+| group_id | integer | foreign key to *[[tbl_groups]]* table | none | ID of group. |
+| account_id | integer | foreign key to *[[tbl_accounts]]* table | none | ID of account, which is member of this group. |

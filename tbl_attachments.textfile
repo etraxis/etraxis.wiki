@@ -1,0 +1,10 @@
+The table contains information about attachments, added to records.
+
+| *Name* | *Type* | *Possible values* | *NULL* | *Description* |
+| attachment_id | integer | from 1 to infinity | none | Unique ID (primary key). |
+| attachment_name | string (unicode) | up to 100 characters | none | Name of attachment. |
+| attachment_type | string (ASCII) | up to 100 characters | none | MIME type of attachment. |
+| attachment_size | integer | from 0 to infinity | none | Size of attachment in bytes. |
+| event_id | integer | foreign key to *[[tbl_events]]* table | none | ID of event, when attachment has been added. |
+| is_removed | boolean | 0 — FALSE
+1 — TRUE | none | FALSE if attachment is alive, TRUE otherwise. |

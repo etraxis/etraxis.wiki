@@ -1,0 +1,6 @@
+The table contains all multilined text values, used in fields of *text* type (see *[[field_type|tbl_fields]]*).
+
+| *Name* | *Type* | *Possible values* | *NULL* | *Description* |
+| value_id | integer | from 1 to infinity | none | Unique ID (primary key). |
+| value_token | string (ASCII) | exactly 32 characters | none | MD5 hash of value (to search for, and to avoid duplicates). |
+| text_value | string (unicode) | up to 4000 characters | none | Text value. |

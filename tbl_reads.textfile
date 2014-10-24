@@ -1,0 +1,6 @@
+The table contains information about last read access for each account and record.
+
+| *Name* | *Type* | *Possible values* | *NULL* | *Description* |
+| record_id | integer | foreign key to *[[tbl_records]]* table | none | ID of record, which was read. |
+| account_id | integer | foreign key to *[[tbl_accounts]]* table | none | ID of account, who read the record. |
+| read_time | integer | Unix Epoch timestamp | none | Timestamp, when record has been read. |

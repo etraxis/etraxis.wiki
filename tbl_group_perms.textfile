@@ -1,0 +1,6 @@
+The table contains information about template permissions for system groups.
+
+| *Name* | *Type* | *Possible values* | *NULL* | *Description* |
+| group_id | integer | foreign key to *[[tbl_groups]]* table | none | ID of group. |
+| template_id | integer | foreign key to *[[tbl_templates]]* table | none | ID of template. |
+| perms | integer | set of binary flags | none | Permissions, which are granted to the group (for this template, hexadecimal):<br>00 00 00 01 — permission to create new records<br>00 00 00 02 — permission to modify records<br>00 00 00 04 — permission to postpone records<br>00 00 00 08 — permission to resume records<br>00 00 00 10 — permission to reassign records, which are already assigned on another person<br>00 00 00 20 — permission to reopen records<br>00 00 00 40 — permission to add comments<br>00 00 00 80 — permission to add attachments<br>00 00 01 00 — permission to remove attachments<br>00 00 02 00 — permission to add and read confidential comments<br>00 00 04 00 — permission to send reminders<br>00 00 08 00 — permission to delete records from database<br>00 00 10 00 — permission to add subrecords<br>00 00 20 00 — permission to remove subrecords<br>40 00 00 00 — permission to read records |

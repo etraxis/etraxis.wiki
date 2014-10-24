@@ -1,0 +1,8 @@
+The table contains information about comments, added to records.
+
+| *Name* | *Type* | *Possible values* | *NULL* | *Description* |
+| comment_id | integer | from 1 to infinity | none | Unique ID (primary key). |
+| comment_body | string (unicode) | up to 4000 characters | none | Text of comment. |
+| event_id | integer | foreign key to *[[tbl_events]]* table | none | ID of event, when comment has been added. |
+| is_confidential | boolean | 0 — FALSE
+1 — TRUE | none | Whether the comment is confidential. |

@@ -1,0 +1,7 @@
+The table contains information about field permissions for system groups.
+
+| *Name* | *Type* | *Possible values* | *NULL* | *Description* |
+| field_id | integer | foreign key to *[[tbl_fields]]* table | none | ID of field. |
+| group_id | integer | foreign key to *[[tbl_groups]]* table | none | ID of group. |
+| perms | integer | 1 — read only
+2 — read/write | none | Permissions, which are granted to the group (for this field only). |

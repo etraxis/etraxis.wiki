@@ -1,0 +1,8 @@
+The table contains information about projects.
+
+| *Name* | *Type* | *Possible values* | *NULL* | *Description* |
+| project_id | integer | from 1 to infinity | none | Unique ID (primary key). |
+| project_name | string (unicode) | up to 25 characters | none | Name of project. |
+| start_time | integer | Unix Epoch timestamp | none | Timestamp, when the project has been registered. |
+| description | string (unicode) | up to 100 characters | allowed | Optional description of project. |
+| is_suspended | boolean | 0 — FALSE<br>1 — TRUE | none | Whether the project is suspended. When project is suspended, its records can be read only, and new records cannot be created. |

@@ -1,0 +1,6 @@
+The table contains information about allowed transitions between states for system groups.
+
+| *Name* | *Type* | *Possible values* | *NULL* | *Description* |
+| state_id_from | integer | foreign key to *[[tbl_states]]* table | none | ID of state, which record can be moved from. |
+| state_id_to | integer | foreign key to *[[tbl_states]]* table | none | ID of state, which record can be moved to. |
+| group_id | integer | foreign key to *[[tbl_groups]]* table | none | ID of group, which this transition is allowed to. |

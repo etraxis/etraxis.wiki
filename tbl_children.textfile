@@ -1,0 +1,7 @@
+The table contains information about "parent-child" relations between records. Child records are also named "subrecords". Any record can have unlimited number of child records, but any child record can have only one parent. Also, each child can be dependency. Record cannot be _closed_, if it has at least one _opened_ child as dependency.
+
+| *Name* | *Type* | *Possible values* | *NULL* | *Description* |
+| parent_id | integer | foreign key to *[[tbl_records]]* table | none | ID of parent record. |
+| child_id | integer | foreign key to *[[tbl_records]]* table | none | ID of child record ("subrecord"). |
+| is_dependency | boolean | 0 — FALSE
+1 — TRUE | none | Whether the child is dependency. |

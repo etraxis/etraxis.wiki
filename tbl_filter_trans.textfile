@@ -1,0 +1,7 @@
+The table contains information about timestamps, when filtering records were moved to specified state.
+
+| *Name* | *Type* | *Possible values* | *NULL* | *Description* |
+| filter_id | integer | foreign key to *[[tbl_filters]]* table | none | ID of filter, which the information is related to. |
+| state_id | integer | foreign key to *[[tbl_states]]* table | none | ID of state, which filtering record was moved to. |
+| date1 | integer | Unix Epoch timestamp | none | Minimum date value of the timestamps range (always means 0:00 time of specified day). |
+| date2 | integer | Unix Epoch timestamp | none | Maximum date value of the timestamps range (always means 0:00 time of specified day). |

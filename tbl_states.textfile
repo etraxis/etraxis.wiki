@@ -1,0 +1,10 @@
+The table contains information about states.
+
+| *Name* | *Type* | *Possible values* | *NULL* | *Description* |
+| state_id | integer | from 1 to infinity | none | Unique ID (primary key). |
+| template_id | integer | foreign key to *[[tbl_templates]]* table | none | ID of template. |
+| state_name | string (unicode) | up to 50 characters | none | Name of state. |
+| state_abbr | string (unicode) | up to 50 characters | none | Abbreviation of state (used in list of records as short alternative). |
+| state_type | integer | 1 — initial<br>2 — intermediate<br>3 — final | none | There are three types of states — _initial_, _intermediate_, and _final_. Record is _opened_ while its state is initial or intermediate type of. When record's state is changed to final one, the record becomes _closed_. You can change state of record only while the record is opened. All closed records are displayed in grey in the list of records. Only and exactly one state of same template can be initial — this is a first state of newly created records. |
+| next_state_id | integer | foreign key to *[[tbl_states]]* table | allowed | ID of state, that is next by default. |
+| responsible | integer | 1 — remain unchanged<br>2 — assign<br>3 — remove | none | Some states mean that record must be assigned on some person, which is responsible for this record in its current state. _Assign_ means that record must be assigned on somebody when it's being moved to this state. _Remove_ means that record must become unassigned when it's being moved to this state. _Remain unchanged_ means that current assignment of record must not be changed when record is being moved to this state (unassigned record will remain unassigned). |

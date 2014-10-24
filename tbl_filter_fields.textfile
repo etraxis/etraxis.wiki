@@ -1,0 +1,25 @@
+The table contains information about filtering by values custom fields.
+
+| *Name* | *Type* | *Possible values* | *NULL* | *Description* |
+| filter_id | integer | foreign key to *[[tbl_filters]]* table | none | ID of filter, which the information is related to. |
+| field_id | integer | foreign key to *[[tbl_fields]]* table | none | ID of field, which values should be examined. |
+| param1 | integer | depends on *[[field_type|tbl_fields]]* | allowed | Allowed range of the field values — depends on field type as following:
+1 — minimum integer value (from −1000000000 till +1000000000), when NULL then any
+2 — substring of value (foreign key to *[[tbl_string_values]]* table), when NULL then only records with empty fields will be shown
+3 — substring of value (foreign key to *[[tbl_string_values]]* table), when NULL then only records with empty fields will be shown
+4 — state of checkbox (0 — unchecked, 1 — checked)
+5 — integer value of list item (see *[[int_value|tbl_list_values]]*), when NULL then any
+6 — record ID (see *[[record_id|tbl_records]]*), when NULL then any
+7 — minimum date value (Unix Epoch timestamp from 1/1/1980 till 12/31/2037), when NULL then any
+8 — minimum duration value (amount of minutes from 0:00 till 999999:59), when NULL then any
+9 — minimum decimal value (foreign key to *[[tbl_float_values]]* table), when NULL then any |
+| param2 | integer | depends on *[[field_type|tbl_fields]]* | allowed | Allowed range of the field values — depends on field type as following:
+1 — maximum integer value (from −1000000000 till +1000000000), when NULL then any
+2 — NULL (not used)
+3 — NULL (not used)
+4 — NULL (not used)
+5 — NULL (not used)
+6 — NULL (not used)
+7 — maximum date value (Unix Epoch timestamp from 1/1/1980 till 12/31/2037), when NULL then any
+8 — maximum duration value (amount of minutes from 0:00 till 999999:59), when NULL then any
+9 — maximum decimal value (foreign key to *[[tbl_float_values]]* table), when NULL then any |

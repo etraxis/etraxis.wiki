@@ -1,0 +1,25 @@
+The table contains history of values.
+
+| *Name* | *Type* | *Possible values* | *NULL* | *Description* |
+| event_id | integer | foreign key to *[[tbl_events]]* table | none | ID of event, caused changing value of the field. |
+| field_id | integer | foreign key to *[[tbl_fields]]* table | allowed | ID of field, which value has been changed. |
+| old_value_id | integer | depends on *[[field_type|tbl_fields]]* | allowed | Old (previous) value of the field — depends on field type as following:
+1 — integer value (from −1000000000 till +1000000000)
+2 — string value (foreign key to *[[tbl_string_values]]* table)
+3 — string value (foreign key to *[[tbl_text_values]]* table)
+4 — state of checkbox (0 — unchecked, 1 — checked)
+5 — integer value of list item (see *[[int_value|tbl_list_values]]*)
+6 — record ID (see *[[record_id|tbl_records]]*)
+7 — date value (Unix Epoch timestamp from 1/1/1980 till 12/31/2037)
+8 — duration value (amount of minutes from 0:00 till 999999:59)
+9 — decimal value (foreign key to *[[tbl_float_values]]* table) |
+| new_value_id | integer | depends on *[[field_type|tbl_fields]]* | allowed | New value of the field — depends on field type as following:
+1 — integer value (from −1000000000 till +1000000000)
+2 — string value (foreign key to *[[tbl_string_values]]* table)
+3 — string value (foreign key to *[[tbl_text_values]]* table)
+4 — state of checkbox (0 — unchecked, 1 — checked)
+5 — integer value of list item (see *[[int_value|tbl_list_values]]*)
+6 — record ID (see *[[record_id|tbl_records]]*)
+7 — date value (Unix Epoch timestamp from 1/1/1980 till 12/31/2037)
+8 — duration value (amount of minutes from 0:00 till 999999:59)
+9 — decimal value (foreign key to *[[tbl_float_values]]* table) |

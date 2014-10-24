@@ -1,0 +1,7 @@
+The table contains information about registered groups. Any group is either _local_ or _global_. Local groups exist in some project only, while global groups are system-wide.
+
+| *Name* | *Type* | *Possible values* | *NULL* | *Description* |
+| group_id | integer | from 1 to infinity | none | Unique ID (primary key). |
+| project_id | integer | foreign key to *[[tbl_projects]]* table | allowed | NULL when groups is global; otherwise ID of project, this local group belongs to. |
+| group_name | string (unicode) | up to 25 characters | none | Name of group. |
+| description | string (unicode) | up to 100 characters | allowed | Optional description of group. |

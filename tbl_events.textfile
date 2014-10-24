@@ -1,0 +1,36 @@
+The table contains information about records history.
+
+| *Name* | *Type* | *Possible values* | *NULL* | *Description* |
+| event_id | integer | from 1 to infinity | none | Unique ID (primary key). |
+| record_id | integer | foreign key to *[[tbl_records]]* table | none | ID of record, which is owner of the event. |
+| originator_id | integer | foreign key to *[[tbl_accounts]]* table | none | ID of account, which raised the event. |
+| event_type | integer | 1 — record has been created
+2 — record has been assigned
+3 — record has been modified
+4 — state has been changed
+5 — record has been postponed
+6 — record has been resumed
+7 — comment has been added
+8 — attachment has been added
+9 — attachment has been removed
+10 — record has been cloned
+11 — subrecord has been added
+12 — subrecord has been removed
+13 — confidential comment has been added
+14 — record has been reopened | none | Type of event. |
+| event_time | integer | Unix Epoch timestamp | none | Timestamp, when the event has been happened. |
+| event_param | integer | depends on *[[event_type|tbl_events]]* | allowed | Parameter of event — depends on event type as following:
+1 — ID of first (initial) state of created record
+2 — ID of account, the record has been assigned on
+3 — NULL (not used)
+4 — ID of state, the record has been changed to
+5 — Unix Epoch timestamp, when record should be resumed automaticaly
+6 — NULL (not used)
+7 — NULL (not used)
+8 — NULL (not used)
+9 — ID of removed attachment
+10 — ID of original record
+11 — ID of subrecord
+12 — ID of subrecord
+13 — NULL (not used)
+14 — ID of the new state of reopened record |

@@ -1,0 +1,5 @@
+The table contains information about sharing of created filters (see *[[tbl_filters]]*).
+
+| *Name* | *Type* | *Possible values* | *NULL* | *Description* |
+| filter_id | integer | foreign key to *[[tbl_filters]]* table | none | ID of shared filter. |
+| group_id | integer | foreign key to *[[tbl_groups]]* table | none | ID of group, which the filter is shared with. |

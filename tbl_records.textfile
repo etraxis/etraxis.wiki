@@ -1,0 +1,12 @@
+The table contains information about records.
+
+| *Name* | *Type* | *Possible values* | *NULL* | *Description* |
+| record_id | integer | from 1 to infinity | none | Unique ID (primary key). |
+| state_id | integer | foreign key to *[[tbl_states]]* table | none | Current state of the record. |
+| subject | string (unicode) | up to 250 characters | none | Text of subject. |
+| responsible_id | integer | foreign key to *[[tbl_accounts]]* table | allowed | Person, assigned on the record. |
+| creator_id | integer | foreign key to *[[tbl_accounts]]* table | none | Author of the record. |
+| creation_time | integer | Unix Epoch timestamp | none | Timestamp, when record has been created. |
+| change_time | integer | Unix Epoch timestamp | none | Timestamp of last record's event. |
+| closure_time | integer | Unix Epoch timestamp | allowed | Timestamp, when record has been moved to final state. |
+| postpone_time | integer | Unix Epoch timestamp | none | Timestamp, when postponed record will be automatically resumed. If this timestamp is in past, then the record is not postponed. |

@@ -1,0 +1,9 @@
+The table contains information about set of columns of each view.
+
+| *Name* | *Type* | *Possible values* | *NULL* | *Description* |
+| column_id | integer | from 1 to infinity | none | Unique ID (primary key). |
+| view_id | integer | foreign key to *[[tbl_views]]* table | none | ID of view. |
+| state_name | string (unicode) | up to 50 characters | allowed | Name of state, which owns a field this column is linked to. |
+| field_name | string (unicode) | up to 50 characters | allowed | Name of field, which this column is linked to. |
+| column_type | integer | 1 — standard column "ID"<br>2 — standard column "State"<br>3 — standard column "Project"<br>4 — standard column "Subject"<br>5 — standard column "Author"<br>6 — standard column "Responsible"<br>7 — standard column "L/E"<br>8 — standard column "Age"<br>9 — standard column "Created"<br>100 — custom column of "number" type<br>101 — custom column of "string" type<br>102 — custom column of "multilined text" type<br>103 — custom column of "check box" type<br>104 — custom column of "list" type (show integer values)<br>105 — custom column of "list" type (show text values)<br>106 — custom column of "record" type<br>107 — custom column of "date" type<br>108 — custom column of "duration" type<br>109 — custom column of "decimal" type | none | Type of column. |
+| column_order | integer | from 1 till amount of columns of the same view | none | Each column must have its own ordinal number. No duplicates of this number among columns of the same view are allowed. |

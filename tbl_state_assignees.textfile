@@ -1,0 +1,5 @@
+The table contains information about allowed assignees during transitions between states.
+
+| *Name* | *Type* | *Possible values* | *NULL* | *Description* |
+| state_id | integer | foreign key to *[[tbl_states]]* table | none | ID of state, which record is being moved to. |
+| group_id | integer | foreign key to *[[tbl_groups]]* table | none | ID of group, which members can be assigned on this transition. |
