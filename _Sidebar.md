@@ -27,5 +27,6 @@
 
 **Others**
 
+* [Database schema](Database-schema)
 * [F.A.Q.](F.A.Q.)
 * [Contributors](Contributors)
